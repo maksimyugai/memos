@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
+import { GlobalMemoEditorProvider } from "./contexts/GlobalMemoEditorContext";
 import { useInstance } from "./contexts/InstanceContext";
 import { MemoFilterProvider } from "./contexts/MemoFilterContext";
 import { useUserLocale } from "./hooks/useUserLocale";
@@ -44,9 +45,14 @@ const App = () => {
   }, [instanceGeneralSetting.customProfile]);
 
   return (
-    <MemoFilterProvider>
-      <Outlet />
-    </MemoFilterProvider>
+    <>
+      <MemoFilterProvider>
+        <GlobalMemoEditorProvider>
+          <Outlet />
+        </GlobalMemoEditorProvider>
+      </MemoFilterProvider>
+      <ScrollRestoration />
+    </>
   );
 };
 
